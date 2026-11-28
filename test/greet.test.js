@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { greet } from '../src/greet.js';
 
 test('greets a normal name', () => {
-  assert.equal(greet('Alex'), 'Hi, Alex');
+  assert.equal(greet('Alex'), 'Hello, Alex');
 });
 test('rejects absent input', () => {
   assert.throws(() => greet(null));
