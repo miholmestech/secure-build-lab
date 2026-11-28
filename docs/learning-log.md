@@ -16,3 +16,12 @@
 - Direct push to main: REJECTED (GH013) (evidence pasted below)
 - Conflict resolved on practice/tone-a; revert practiced on practice/revert
 - Independent approval: NOT possible solo; required on a real team
+## Day 3: CI/CD pipelines
+- Workflow ci.yml merged (PR #...), first green run on main: run #...
+- GITHUB_TOKEN permissions seen in "Set up job": Contents read, Metadata read
+- Broke a test on purpose: exit 1 locally, ci / test red, merge button STILL clickable
+- Required check added to protect-main; red PR blocked (evidence below)
+- Reusable workflow: check renamed to "node / test", ruleset updated
+- GitLab translation: ~/scratch/translated.yml validated with check-jsonschema
+- Spot the bug: (list the problems you found)
+- Three sentences: PR checks / build from merged revision / approve + deploy the artifact
