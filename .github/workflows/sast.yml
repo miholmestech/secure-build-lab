@@ -1,0 +1,38 @@
+# SAST on every pull request, and on main so code scanning has a baseline.
+# Runs the SAME rule file as the local pre-commit hook.
+name: sast
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    name: semgrep (repo rules)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write   # lets this job upload SARIF to code scanning
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Semgrep (pinned, same version as the lab)
+        run: pipx install semgrep==1.177.0
+
+      - name: Scan with the repo rules
+        run: >
+          semgrep scan --config .semgrep/lab.yml --metrics=off
+          --error --sarif-output=semgrep.sarif
+
+      - name: Upload SARIF to code scanning
+        if: always()           # upload even when the scan step failed on findings
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
